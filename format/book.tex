@@ -1,0 +1,118 @@
+\usepackage[
+  paperwidth=7in,paperheight=10in,
+  inner=.8in,outer=.45in,top=.55in,bottom=.8in,
+  headheight=14pt,headsep=10pt,footskip=28pt
+]{geometry}
+\usepackage{fontspec,newunicodechar}
+\usepackage{graphicx,xcolor,booktabs,tabularx,longtable,fancyhdr}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode,pdfusetitle]{hyperref}
+\usepackage{accsupp}
+
+\setmainfont{FreeSerif}
+\setsansfont{Noto Sans}
+\newfontfamily\ipafont[Renderer=HarfBuzz]{Noto Sans}
+\newfontfamily\egyptfont{Noto Sans Egyptian Hieroglyphs}
+\newfontfamily\paleofont[Path=assets/]{lachish.ttf}
+\newfontfamily\aramaicfont{Noto Sans Imperial Aramaic}
+\newfontfamily\hebrewfont[Renderer=HarfBuzz,Script=Hebrew]{Noto Serif Hebrew}
+\newunicodechar{ꜣ}{{\sffamily\char"A723}}
+\newunicodechar{Ꜥ}{{\sffamily\char"A724}}
+\newunicodechar{ꜥ}{{\sffamily\char"A725}}
+\newunicodechar{ꞽ}{{\sffamily\char"A7BD}}
+\newcommand{\egypt}[1]{{\egyptfont #1}}
+\newcommand{\paleo}[1]{{\paleofont #1}}
+\newcommand{\aramaic}[1]{{\aramaicfont #1}}
+\newcommand{\hebrew}[1]{\hbox dir TRT{\hebrewfont #1}}
+\graphicspath{{assets/}}
+
+\definecolor{memoryred}{HTML}{820000}
+\definecolor{historyblue}{HTML}{0046AA}
+\definecolor{marginink}{HTML}{6E6E6E}
+\newcommand{\red}[1]{\textcolor{memoryred}{#1}}
+\newcommand{\blue}[1]{\textcolor{historyblue}{#1}}
+\newcommand{\muted}[1]{\textcolor{marginink}{#1}}
+
+\title{Don’t Finish the Pyramids}
+\renewcommand{\contentsname}{The escape route}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\sffamily\scriptsize\muted{DON’T FINISH THE PYRAMIDS}}
+\fancyhead[RE,LO]{\sffamily\scriptsize\muted{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+
+\newcommand{\bookact}[3]{%
+  \clearpage\thispagestyle{plain}%
+  \phantomsection\addcontentsline{toc}{part}{#1: #2}%
+  \vspace*{1.4in}%
+  {\sffamily\small\muted{#1}\par}%
+  \vspace{.35in}%
+  {\fontsize{54}{60}\selectfont #2\par}%
+  \vspace{.35in}%
+  {\large\blue{#3}\par}%
+  \clearpage
+}
+\newcommand{\bookchapter}[2]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{chapter}{#1: #2}%
+  \markboth{#2}{#2}%
+  {\sffamily\small\muted{#1}\par}%
+  {\huge\bfseries #2\par}%
+}
+\newcommand{\bookappendix}[1]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+  {\LARGE\bfseries #1\par}%
+  \medskip
+}
+\newcommand{\deck}[1]{{\large\muted{#1}\par}}
+\newcommand{\displaytext}[1]{{\LARGE #1\par}}
+\newcommand{\aside}[1]{{\small #1\par}}
+\newcommand{\illustration}[1]{%
+  \par\begingroup\centering
+  \includegraphics[width=.72\linewidth,height=.34\textheight,keepaspectratio]{#1}\par
+  \endgroup
+}
+
+\newenvironment{letter}[1]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}%
+  \setlength{\parskip}{.5em}%
+  \rule{\linewidth}{.3pt}\par
+  {\centering\bfseries #1\par}%
+  \rule{\linewidth}{.3pt}\par
+}{%
+  \end{minipage}\par
+}
+\newcommand{\letterfacts}[2]{%
+  \par\noindent
+  \begin{minipage}{.67\linewidth}\small\setlength{\parskip}{0pt}#1\end{minipage}%
+  \hfill
+  \vrule width .25pt
+  \hfill
+  \begin{minipage}{.29\linewidth}\centering\setlength{\parskip}{.2em}#2\end{minipage}\par
+}
+\newcommand{\fact}[1]{#1\par}
+\newcommand{\clue}[1]{{\sffamily\scriptsize\blue{#1}\par}}
+\newcommand{\signtext}[2]{{\fontsize{#1}{#1}\selectfont #2}}
+\newcommand{\signpicture}[1]{\includegraphics[width=.65in,height=.52in,keepaspectratio]{#1}}
+
+% Preserve IPA combining marks and tone-letter ligatures when copying from the PDF.
+\newcommand{\ipacopy}[1]{%
+  \BeginAccSupp{method=pdfstringdef,unicode,ActualText={#1}}%
+  #1\EndAccSupp{}%
+}
+
+\newcommand{\source}[1]{\blue{\hyperlink{source.#1}{[#1]}}}
+\newcommand{\sourceentry}[2]{%
+  \par\medskip\hypertarget{source.#1}{}%
+  \textbf{[#1] #2}\par
+  \url
+}
