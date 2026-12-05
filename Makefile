@@ -5,11 +5,13 @@ prefix := $(DESTDIR)$(PREFIX)
 
 LATEXMK ?= latexmk
 OPEN ?= xdg-open
+ROOT_PDF := $(CURDIR)/the-alphabet.pdf
 
 .PHONY: open pdf build
 
 open: pdf
-	$(OPEN) "$(CURDIR)/build/the-alphabet.pdf"
+	cp -- "$(book)" "$(ROOT_PDF)"
+	$(OPEN) "$(ROOT_PDF)"
 
 pdf build:
 	$(LATEXMK) -lualatex -halt-on-error -interaction=nonstopmode -outdir=build the-alphabet.tex
