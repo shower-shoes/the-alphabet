@@ -10,10 +10,12 @@ ROOT_PDF := $(CURDIR)/the-alphabet.pdf
 .PHONY: open open-pdf pdf build
 
 open open-pdf: pdf
+
+pdf: build
 	cp -- "$(book)" "$(ROOT_PDF)"
 	$(OPEN) "$(ROOT_PDF)"
 
-pdf build:
+build:
 	$(LATEXMK) -lualatex -halt-on-error -interaction=nonstopmode -outdir=build the-alphabet.tex
 
 book := build/the-alphabet.pdf
