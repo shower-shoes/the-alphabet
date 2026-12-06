@@ -7,9 +7,9 @@ LATEXMK ?= latexmk
 OPEN ?= xdg-open
 ROOT_PDF := $(CURDIR)/the-alphabet.pdf
 
-.PHONY: open pdf build
+.PHONY: open open-pdf pdf build
 
-open: pdf
+open open-pdf: pdf
 	cp -- "$(book)" "$(ROOT_PDF)"
 	$(OPEN) "$(ROOT_PDF)"
 
