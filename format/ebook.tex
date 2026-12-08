@@ -1,0 +1,24 @@
+% Expand the print layout commands into ordinary semantic LaTeX for Pandoc.
+\newcommand{\bookact}[3]{\chapter{#1: #2}#3\par}
+\newcommand{\bookchapter}[2]{\chapter{#2}}
+\newcommand{\bookappendix}[1]{\chapter{#1}}
+\newcommand{\letterfacts}[2]{#1\par#2\par}
+\newcommand{\fact}[1]{#1\par}
+\newcommand{\clue}[1]{\textbf{#1}\par}
+\newcommand{\deck}[1]{\emph{#1}\par}
+\newcommand{\aside}[1]{#1\par}
+\newcommand{\displaytext}[1]{#1\par}
+\newcommand{\blue}[1]{\textcolor{navy}{#1}}
+\newcommand{\muted}[1]{\textcolor{dimgray}{#1}}
+\newcommand{\red}[1]{\textcolor{maroon}{#1}}
+\newcommand{\egypt}[1]{#1}
+\newcommand{\paleo}[1]{#1}
+\newcommand{\aramaic}[1]{#1}
+\newcommand{\hebrew}[1]{\foreignlanguage{hebrew}{#1}}
+\newcommand{\signtext}[2]{#2}
+\newcommand{\ipacopy}[1]{#1}
+\newcommand{\strut}{}
+\newcommand{\illustration}[1]{\includegraphics{#1}\par}
+\newcommand{\signpicture}[1]{\includegraphics[width=1in]{#1}}
+\newcommand{\source}[1]{\hyperlink{source-#1}{[#1]}}
+\newcommand{\sourceentry}[3]{\hypertarget{source-#1}{}\textbf{[#1] #2}\par\url{#3}\par}

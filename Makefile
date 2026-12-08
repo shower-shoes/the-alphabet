@@ -6,8 +6,11 @@ prefix := $(DESTDIR)$(PREFIX)
 LATEXMK ?= latexmk
 OPEN ?= xdg-open
 ROOT_PDF := $(CURDIR)/the-alphabet.pdf
+BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/bin/book-release ../../../bin/book-release)),src/root-enterprise/bin/book-release)
+PUBLISH_EBOOK ?= 1
+EBOOK_SIGN_PICTURES := $(patsubst assets/%.pdf,build/ebook/%.png,$(wildcard assets/early-*.pdf))
 
-.PHONY: open open-pdf pdf build
+.PHONY: open open-pdf pdf build publish ebook
 
 open open-pdf: pdf
 
@@ -19,6 +22,26 @@ build:
 	$(LATEXMK) -lualatex -halt-on-error -interaction=nonstopmode -outdir=build the-alphabet.tex
 
 book := build/the-alphabet.pdf
+
+src/root-enterprise/bin/book-release:
+	git clone --depth=1 --branch master https://github.com/thedynamiclinker/the-root-enterprise.git src/root-enterprise
+
+publish: build $(BOOK_RELEASE) $(if $(filter-out 0,$(PUBLISH_EBOOK)),ebook)
+	"$(BOOK_RELEASE)" vectorize "$(book)" build/publish/the-alphabet.pdf
+
+ebook: $(BOOK_RELEASE) build/ebook/manuscript.tex $(EBOOK_SIGN_PICTURES)
+	"$(BOOK_RELEASE)" ebook build/ebook/manuscript.tex build/publish/the-alphabet.epub \
+	  --from=latex --resource-path=.:assets:build/ebook \
+	  --metadata "title=Don’t Finish the Pyramids" --metadata lang=en
+
+build/ebook/manuscript.tex: format/ebook.tex $(wildcard chapters/*.tex)
+	@mkdir -p $(@D)
+	{ cat format/ebook.tex; sed -E 's/\\begin\{letter\}\{/\\subsection\{/; s/\\end\{letter\}//; s/(early-[0-9]+)\.pdf/\1.png/g' chapters/*.tex; } > "$@"
+
+build/ebook/%.png: assets/%.pdf
+	@mkdir -p $(@D)
+	pdftoppm -scale-to 280 -png -singlefile "$<" "$(@:.png=)"
+
 install_book_dir := $(prefix)/share/the-alphabet
 install_book := $(install_book_dir)/$(notdir $(book))
 install_data := $(prefix)/lib/the-alphabet
