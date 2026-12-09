@@ -6,7 +6,7 @@ prefix := $(DESTDIR)$(PREFIX)
 LATEXMK ?= latexmk
 OPEN ?= xdg-open
 ROOT_PDF := $(CURDIR)/the-alphabet.pdf
-BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/bin/book-release ../../../bin/book-release)),src/root-enterprise/bin/book-release)
+BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/src/logos-demos/logos-demos/bin/book-release ../../logos-demos/logos-demos/bin/book-release)),src/logos-demos/bin/book-release)
 PUBLISH_EBOOK ?= 1
 EBOOK_SIGN_PICTURES := $(patsubst assets/%.pdf,build/ebook/%.png,$(wildcard assets/early-*.pdf))
 
@@ -23,8 +23,8 @@ build:
 
 book := build/the-alphabet.pdf
 
-src/root-enterprise/bin/book-release:
-	git clone --depth=1 --branch master https://github.com/thedynamiclinker/the-root-enterprise.git src/root-enterprise
+src/logos-demos/bin/book-release:
+	git clone --depth=1 --branch master https://github.com/logos-demos/logos-demos.git src/logos-demos
 
 publish: build $(BOOK_RELEASE) $(if $(filter-out 0,$(PUBLISH_EBOOK)),ebook)
 	"$(BOOK_RELEASE)" vectorize "$(book)" build/publish/the-alphabet.pdf
