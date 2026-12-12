@@ -6,7 +6,7 @@ prefix := $(DESTDIR)$(PREFIX)
 LATEXMK ?= latexmk
 OPEN ?= xdg-open
 ROOT_PDF := $(CURDIR)/the-alphabet.pdf
-BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/src/logos-demos/logos-demos/bin/book-release ../../logos-demos/logos-demos/bin/book-release)),src/logos-demos/bin/book-release)
+BOOK_RELEASE ?= $(or $(firstword $(wildcard $(ROOT)/src/thedynamiclinker/logos-demos/bin/book-release ../../thedynamiclinker/logos-demos/bin/book-release)),src/logos-demos/bin/book-release)
 PUBLISH_EBOOK ?= 1
 EBOOK_SIGN_PICTURES := $(patsubst assets/%.pdf,build/ebook/%.png,$(wildcard assets/early-*.pdf))
 
